@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment_db
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 2000ms
+
+  resilience4j:
+    circuitbreaker:
+      instances:
+        providerA:
+          sliding-window-size: 10
+          failure-rate-threshold: 50
+          wait-duration-in-open-state: 10s
+        providerB:
+          sliding-window-size: 10
+          failure-rate-threshold: 50
+          wait-duration-in-open-state: 10s
+
+
+  retry:
+    instances:
+      providerA:
+        maxAttempts: 3
+        waitDuration: 1s
+      providerB:
+        maxAttempts: 3
+        waitDuration: 1s
+
