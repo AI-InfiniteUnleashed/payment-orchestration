@@ -165,7 +165,7 @@ The Payment Orchestration System acts as a middleware layer between merchants an
 
 ### Step 1 — Clone Repository
 ```bash
-git clone https://github.com/<your-username>/payment-orchestration.git
+git clone https://github.com/AI-InfiniteUnleashed/payment-orchestration.git
 cd payment-orchestration
 ```
 
